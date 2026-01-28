@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HR Export DTD Definition
+  Валидира XML структура за експорт на HR данни
+  Автор: Database Exercise
+  Дата: 2026-01-28
+-->
+
+<!-- Главен елемент hrExport със задължителни атрибути -->
+<!ELEMENT hr_export (records, control)>
+<!ATTLIST hr_export
+  table CDATA #REQUIRED
+  exportedAt CDATA #REQUIRED
+>
+
+<!-- Records елемент - съдържа поне един record -->
+<!ELEMENT records (record+)>
+
+<!-- Record елемент - съдържа точно всички колони в правилния ред -->
+<!ELEMENT record (
+  employee_id,
+  first_name,
+  last_name,
+  email,
+  phone_number,
+  hire_date,
+  job_id,
+  salary,
+  commission_pct,
+  manager_id,
+  department_id
+)>
+
+<!-- Колони - всички са текстови елементи -->
+<!ELEMENT employee_id (#PCDATA)>
+<!ELEMENT first_name (#PCDATA)>
+<!ELEMENT last_name (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+<!ELEMENT phone_number (#PCDATA)>
+<!ELEMENT hire_date (#PCDATA)>
+<!ELEMENT job_id (#PCDATA)>
+<!ELEMENT salary (#PCDATA)>
+<!ELEMENT commission_pct (#PCDATA)>
+<!ELEMENT manager_id (#PCDATA)>
+<!ELEMENT department_id (#PCDATA)>
+
+<!-- Control секция със задължителни елементи в точния ред -->
+<!ELEMENT control (rowCount, columnCount, minId, maxId, checksumAlgorithm, checksum)>
+
+<!-- Контролни елементи - всички задължителни -->
+<!ELEMENT rowCount (#PCDATA)>
+<!ELEMENT columnCount (#PCDATA)>
+<!ELEMENT minId (#PCDATA)>
+<!ELEMENT maxId (#PCDATA)>
+<!ELEMENT checksumAlgorithm (#PCDATA)>
+<!ELEMENT checksum (#PCDATA)>
+
+<!-- 
+  Правила за валидност:
+  
+  1. ЕЛЕМЕНТИ:
+     ✓ hr_export - главен елемент, ЗАДЪЛЖИТЕЛЕН
+     ✓ records - съдържа поне един record (record+)
+     ✓ record - точно 11 колони в определен ред
+     ✓ control - със 6 задължителни елемента в ред
+  
+  2. АТРИБУТИ:
+     ✓ table - ЗАДЪЛЖИТЕЛЕН CDATA атрибут за име на таблица
+     ✓ exportedAt - ЗАДЪЛЖИТЕЛЕН CDATA атрибут за време на експорт
+  
+  3. КОНТРОЛНИ ЕЛЕМЕНТИ:
+     ✓ rowCount - брой записи (текст)
+     ✓ columnCount - брой колони (текст)
+     ✓ minId - минимално ID (текст)
+     ✓ maxId - максимално ID (текст)
+     ✓ checksumAlgorithm - описание на алгоритъма (текст)
+     ✓ checksum - контролна сума (текст)
+  
+  4. ДАННИ ЕЛЕМЕНТИ:
+     Всеки елемент съдържа само текстови данни (#PCDATA)
+     Без вложени елементи
+     Без атрибути
+-->
